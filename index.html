@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FigHub — The home for minifigure collectors</title>
-<meta name="description" content="FigHub identifies your LEGO® minifigures from a photo, then helps you organise your collection, complete your sets and track what it's worth. Coming soon to Android and iOS.">
+<meta name="description" content="FigHub identifies your LEGO® minifigures from a photo, then helps you organise your collection, complete your sets and track what it's worth. Out now on Android and iPhone.">
 <meta property="og:title" content="FigHub — The home for minifigure collectors">
 <meta property="og:description" content="Photograph a minifigure and FigHub names it. Then track your collection, complete your sets and see what it's worth.">
 <meta property="og:image" content="https://fighub.app/app_icon.png">
@@ -75,6 +75,13 @@ section{padding:110px 0}
 .signup-msg{font-size:14px;color:#FF8A8F;margin-top:10px}
 .signup-msg:empty{display:none}
 .signup button[disabled]{opacity:.7;cursor:progress}
+.store-badges{--h:48px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.store-badges a{display:block;line-height:0}
+.store-badges img{display:block;width:auto;max-width:none}
+.store-badges .badge-apple{height:var(--h)}
+.store-badges .badge-play{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
+.hero .store-badges{margin-top:34px}
+.final .store-badges{margin-top:30px}
 .stores{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .store{font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
 .store b{color:var(--text)}
@@ -212,7 +219,7 @@ footer .wrap{display:grid;gap:18px}
       <a href="#workshop">Workshop</a>
       <a href="#rarity">Rarity &amp; badges</a>
       <a href="#pricing">Pricing</a>
-      <a class="btn btn-gold" href="#join">Join the waitlist</a>
+      <a class="btn btn-gold" href="#download">Get the app</a>
     </div>
   </div>
 </nav>
@@ -222,19 +229,11 @@ footer .wrap{display:grid;gap:18px}
     <div>
       <h1>Know every minifigure in your collection</h1>
       <p class="lede">Photograph a figure and FigHub names it. Then organise your collection, complete your sets and see what it's worth.</p>
-      <form class="signup" action="https://app.us18.list-manage.com/subscribe/post?u=1a9879aba3df6aa42db732f81&amp;id=368af6e6be&amp;f_id=00e0a5e6f0" method="post" novalidate>
-        <label for="hero-email" class="fine" style="display:block;margin:0 0 10px">Get one email when FigHub launches</label>
-        <div class="signup-row">
-          <input id="hero-email" type="email" name="EMAIL" placeholder="your@email.com" autocomplete="email" required>
-          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_1a9879aba3df6aa42db732f81_368af6e6be" tabindex="-1" value=""></div>
-          <button type="submit" class="btn btn-gold">Join the waitlist</button>
-        </div>
-        <p class="fine">No spam. Unsubscribe any time.</p>
-      </form>
-      <div class="stores" aria-label="Availability">
-        <span class="store"><b>Android</b> coming soon</span>
-        <span class="store"><b>iOS</b> coming soon</span>
+      <div class="store-badges">
+        <a href="https://play.google.com/store/apps/details?id=com.fighub.app" target="_blank" rel="noopener"><img class="badge-play" src="/images/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <a href="https://apps.apple.com/app/id6844224050" target="_blank" rel="noopener"><img class="badge-apple" src="/images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
       </div>
+      <p class="fine" style="margin-top:18px">Free to download on Android and iPhone.</p>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="spectrum"></div>
@@ -431,7 +430,7 @@ footer .wrap{display:grid;gap:18px}
           <li><span class="tick"></span><span>Cloud backup</span></li>
           <li><span class="tick"></span><span>Badges and rarity tiers</span></li>
         </ul>
-        <a class="btn btn-ghost" href="#join">Join the waitlist</a>
+        <a class="btn btn-ghost" href="#download">Get the app</a>
       </div>
       <div class="plan pop">
         <h3>Premium</h3>
@@ -442,7 +441,7 @@ footer .wrap{display:grid;gap:18px}
           <li><span class="tick"></span><span>Full collector profile</span></li>
           <li><span class="tick"></span><span>Sync across your devices</span></li>
         </ul>
-        <a class="btn btn-gold" href="#join">Join the waitlist</a>
+        <a class="btn btn-gold" href="#download">Get the app</a>
       </div>
       <div class="plan">
         <h3>Pro</h3>
@@ -454,26 +453,22 @@ footer .wrap{display:grid;gap:18px}
           <li><span class="tick"></span><span>Value over time and full analytics</span></li>
           <li><span class="tick"></span><span>CSV export and PDF collection report</span></li>
         </ul>
-        <a class="btn btn-ghost" href="#join">Join the waitlist</a>
+        <a class="btn btn-ghost" href="#download">Get the app</a>
       </div>
     </div>
     <p class="price-note">Prices include VAT for UK customers.</p>
   </div>
 </section>
 
-<section id="join" class="final">
+<section id="download" class="final">
   <div class="wrap">
     <div class="box">
-      <h2>Be first in when FigHub launches</h2>
-      <p class="lede">FigHub is nearly ready for Android, with iOS to follow. Leave your email and we'll send one message on launch day.</p>
-      <form class="signup" action="https://app.us18.list-manage.com/subscribe/post?u=1a9879aba3df6aa42db732f81&amp;id=368af6e6be&amp;f_id=00e0a5e6f0" method="post" novalidate>
-        <label for="final-email" class="fine" style="display:block;margin:0 0 10px">Your email</label>
-        <div class="signup-row">
-          <input id="final-email" type="email" name="EMAIL" placeholder="your@email.com" autocomplete="email" required>
-          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_1a9879aba3df6aa42db732f81_368af6e6be" tabindex="-1" value=""></div>
-          <button type="submit" class="btn btn-gold">Join the waitlist</button>
-        </div>
-      </form>
+      <h2>Get FigHub</h2>
+      <p class="lede">Out now on Android and iPhone. Free to download, with Premium and Pro when you want more.</p>
+      <div class="store-badges">
+        <a href="https://play.google.com/store/apps/details?id=com.fighub.app" target="_blank" rel="noopener"><img class="badge-play" src="/images/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <a href="https://apps.apple.com/app/id6844224050" target="_blank" rel="noopener"><img class="badge-apple" src="/images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+      </div>
     </div>
   </div>
 </section>
@@ -491,68 +486,10 @@ footer .wrap{display:grid;gap:18px}
       <a href="https://www.reddit.com/user/FigHubApp/">Reddit</a>
     </div>
     <p class="legal-note">LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this site. Minifigure data sourced from Rebrickable and BrickLink. Minifigure recognition powered by <a href="https://brickognize.com" style="color:inherit">Brickognize</a>.</p>
+    <p class="legal-note">Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     <p class="legal-note">© 2026 FigHub Ltd. All rights reserved.</p>
   </div>
 </footer>
 
-<script>
-/* Waitlist: submit to Mailchimp via JSONP so the visitor stays on fighub.app.
-   Without JavaScript the forms post to Mailchimp the normal way. */
-(function () {
-  var forms = document.querySelectorAll('form.signup');
-  for (var i = 0; i < forms.length; i++) enhance(forms[i]);
-
-  function enhance(form) {
-    var msg = document.createElement('p');
-    msg.className = 'signup-msg';
-    msg.setAttribute('role', 'status');
-    msg.setAttribute('aria-live', 'polite');
-    form.appendChild(msg);
-    var button = form.querySelector('button[type="submit"]');
-    var busy = false;
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (busy) return;
-      busy = true;
-      msg.textContent = '';
-      if (button) button.disabled = true;
-
-      var cb = 'mcCallback' + Date.now() + Math.floor(Math.random() * 1000);
-      var url = form.action.replace('/subscribe/post?', '/subscribe/post-json?');
-      var fields = form.querySelectorAll('input[name]');
-      for (var j = 0; j < fields.length; j++) {
-        url += '&' + encodeURIComponent(fields[j].name) + '=' + encodeURIComponent(fields[j].value);
-      }
-      url += '&c=' + cb;
-
-      var script = document.createElement('script');
-      var timer = setTimeout(function () { finish({ result: 'error', msg: '' }); }, 10000);
-
-      function finish(data) {
-        clearTimeout(timer);
-        try { delete window[cb]; } catch (err) { window[cb] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
-        var text = String((data && data.msg) || '');
-        if (data && (data.result === 'success' || /already subscribed/i.test(text))) {
-          window.location.href = '/subscribed';
-          return;
-        }
-        // Mailchimp messages can carry HTML and a "0 - " field prefix.
-        text = (new DOMParser().parseFromString(text, 'text/html').body.textContent || '')
-          .replace(/^\d+\s*-\s*/, '').trim();
-        msg.textContent = text || "Sorry, that didn't go through. Please try again.";
-        busy = false;
-        if (button) button.disabled = false;
-      }
-
-      window[cb] = finish;
-      script.onerror = function () { finish({ result: 'error', msg: '' }); };
-      script.src = url;
-      document.body.appendChild(script);
-    });
-  }
-})();
-</script>
 </body>
 </html>

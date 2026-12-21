@@ -82,6 +82,11 @@ section{padding:110px 0}
 .store-badges .badge-play{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
 .hero .store-badges{margin-top:34px}
 .final .store-badges{margin-top:30px}
+.news{margin-top:56px;max-width:470px}
+.news h3{margin-bottom:4px}
+.news .signup{margin-top:18px}
+.news .fine{margin-top:8px}
+@media(max-width:600px){.news{margin-top:44px}}
 .stores{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .store{font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
 .store b{color:var(--text)}
@@ -470,6 +475,19 @@ footer .wrap{display:grid;gap:18px}
         <a href="https://apps.apple.com/app/id6844224050" target="_blank" rel="noopener"><img class="badge-apple" src="/images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
       </div>
     </div>
+    <div class="news">
+      <h3>Get FigHub news and updates</h3>
+      <p class="fine">New features and app news by email, now and then.</p>
+      <form class="signup" action="https://app.us18.list-manage.com/subscribe/post?u=1a9879aba3df6aa42db732f81&amp;id=368af6e6be&amp;f_id=00e0a5e6f0" method="post" novalidate>
+        <label for="news-email" class="fine" style="display:block;margin:0 0 10px">Your email</label>
+        <div class="signup-row">
+          <input id="news-email" type="email" name="EMAIL" placeholder="your@email.com" autocomplete="email" required>
+          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_1a9879aba3df6aa42db732f81_368af6e6be" tabindex="-1" value=""></div>
+          <button type="submit" class="btn btn-gold">Sign up</button>
+        </div>
+      </form>
+      <p class="fine">No spam. Unsubscribe any time.</p>
+    </div>
   </div>
 </section>
 
@@ -491,5 +509,64 @@ footer .wrap{display:grid;gap:18px}
   </div>
 </footer>
 
+<script>
+/* News sign-up: submit to Mailchimp via JSONP so the visitor stays on fighub.app.
+   Without JavaScript the forms post to Mailchimp the normal way. */
+(function () {
+  var forms = document.querySelectorAll('form.signup');
+  for (var i = 0; i < forms.length; i++) enhance(forms[i]);
+
+  function enhance(form) {
+    var msg = document.createElement('p');
+    msg.className = 'signup-msg';
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    form.appendChild(msg);
+    var button = form.querySelector('button[type="submit"]');
+    var busy = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      msg.textContent = '';
+      if (button) button.disabled = true;
+
+      var cb = 'mcCallback' + Date.now() + Math.floor(Math.random() * 1000);
+      var url = form.action.replace('/subscribe/post?', '/subscribe/post-json?');
+      var fields = form.querySelectorAll('input[name]');
+      for (var j = 0; j < fields.length; j++) {
+        url += '&' + encodeURIComponent(fields[j].name) + '=' + encodeURIComponent(fields[j].value);
+      }
+      url += '&c=' + cb;
+
+      var script = document.createElement('script');
+      var timer = setTimeout(function () { finish({ result: 'error', msg: '' }); }, 10000);
+
+      function finish(data) {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (err) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        var text = String((data && data.msg) || '');
+        if (data && (data.result === 'success' || /already subscribed/i.test(text))) {
+          window.location.href = '/subscribed';
+          return;
+        }
+        // Mailchimp messages can carry HTML and a "0 - " field prefix.
+        text = (new DOMParser().parseFromString(text, 'text/html').body.textContent || '')
+          .replace(/^\d+\s*-\s*/, '').trim();
+        msg.textContent = text || "Sorry, that didn't go through. Please try again.";
+        busy = false;
+        if (button) button.disabled = false;
+      }
+
+      window[cb] = finish;
+      script.onerror = function () { finish({ result: 'error', msg: '' }); };
+      script.src = url;
+      document.body.appendChild(script);
+    });
+  }
+})();
+</script>
 </body>
 </html>
